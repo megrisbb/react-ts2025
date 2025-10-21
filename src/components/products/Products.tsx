@@ -1,14 +1,14 @@
 import React, {useEffect, useState} from 'react';
 import Product, {IProductProps} from "../product/Product";
+import getAllProducts from "../../services/productService";
 
 
 const Products = () => {
     const [products, setProducts] = useState<IProductProps[]>([])
 
     useEffect(() => {
-        fetch('https://dummyjson.com/products')
-            .then(value => value.json())
-            .then(data => setProducts(data.products))
+        getAllProducts()
+                .then(({products}) => setProducts(products))
             // .then(data => console.log(data.products))
     }, [])
     return (
